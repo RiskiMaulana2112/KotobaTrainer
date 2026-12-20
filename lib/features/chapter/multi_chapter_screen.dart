@@ -171,7 +171,7 @@ class _MultiChapterScreenState extends State<MultiChapterScreen> {
                           onChanged: kosong
                               ? null
                               : (nilai) => _toggleBab(bab.nomor, nilai),
-                          title: Text('Bab ${bab.nomor} — ${bab.judul}'),
+                          title: Text('Bab ${bab.nomor}: ${bab.judul}'),
                           subtitle: Text(
                             '${bab.jumlahKotoba} kotoba • $labelSumber',
                           ),

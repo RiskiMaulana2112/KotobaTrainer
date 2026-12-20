@@ -102,8 +102,20 @@ class BabJsonValidator {
     }
 
     final hasil = <Kotoba>[];
+    final kunciTerpakai = <String, int>{};
     for (var i = 0; i < nilai.length; i++) {
-      hasil.add(_validasiItemKotoba(nilai[i], i + 1));
+      final kotoba = _validasiItemKotoba(nilai[i], i + 1);
+      final kunci = '${kotoba.kana.toLowerCase()}:'
+          '${kotoba.romaji.toLowerCase()}';
+      final urutanLama = kunciTerpakai[kunci];
+      if (urutanLama != null) {
+        throw FormatBabException(
+          'Kotoba ke-${i + 1} duplikat dengan kotoba ke-$urutanLama '
+          '(kana "${kotoba.kana}", romaji "${kotoba.romaji}").',
+        );
+      }
+      kunciTerpakai[kunci] = i + 1;
+      hasil.add(kotoba);
     }
     return hasil;
   }

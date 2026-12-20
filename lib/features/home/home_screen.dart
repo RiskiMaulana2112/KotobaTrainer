@@ -222,7 +222,7 @@ class _HomeScreenState extends State<HomeScreen> {
               title: const Text('Hapus bab ini?'),
               content: SingleChildScrollView(
                 child: Text(
-                  'Bab ${bab.nomor} — "${bab.judul}" '
+                  'Bab ${bab.nomor} (${bab.judul}) '
                   '(${bab.jumlahKotoba} kotoba) beserta tanda favorit dan '
                   'catatan salahnya akan dihapus dari penyimpanan lokal.',
                 ),

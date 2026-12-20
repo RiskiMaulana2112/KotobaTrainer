@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/theme/kotoba_colors.dart';
 import '../../core/tts/tts_service.dart';
 import '../../data/models/kotoba_entry.dart';
 import '../../data/repositories/progress_repository.dart';
@@ -324,7 +325,7 @@ class _KartuKotobaSalah extends StatelessWidget {
                   icon: Icon(
                     isFavorit ? Icons.star : Icons.star_border,
                     color: isFavorit
-                        ? const Color(0xFFF9A825)
+                        ? context.kotobaColors.star
                         : colorScheme.onSurfaceVariant,
                   ),
                 ),

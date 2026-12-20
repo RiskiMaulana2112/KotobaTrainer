@@ -14,6 +14,7 @@ enum StatusVoiceJepang {
 class TtsService extends ChangeNotifier {
   FlutterTts? _tts;
   Future<void>? _prosesInisialisasi;
+  Future<void>? _prosesCekVoice;
   double? _kecepatanTerakhir;
   bool _sudahDispose = false;
 
@@ -65,7 +66,29 @@ class TtsService extends ChangeNotifier {
     _kabariPendengar();
   }
 
-  Future<void> cekVoiceJepang() async {
+  Future<void> cekVoiceJepang() {
+    if (_sudahDispose) {
+      return Future.value();
+    }
+    final prosesBerjalan = _prosesCekVoice;
+    if (prosesBerjalan != null) {
+      return prosesBerjalan;
+    }
+
+    final proses = _cekVoiceJepangInternal();
+    _prosesCekVoice = proses;
+    return proses.whenComplete(() {
+      if (identical(_prosesCekVoice, proses)) {
+        _prosesCekVoice = null;
+      }
+    });
+  }
+
+  Future<void> _cekVoiceJepangInternal() async {
+    final inisialisasiBerjalan = _prosesInisialisasi;
+    if (inisialisasiBerjalan != null) {
+      await inisialisasiBerjalan;
+    }
     if (_sudahDispose) {
       return;
     }

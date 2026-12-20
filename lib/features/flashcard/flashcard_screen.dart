@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/sound/feedback_audio_helper.dart';
 import '../../core/sound/sound_service.dart';
+import '../../core/theme/kotoba_colors.dart';
 import '../../core/tts/tts_service.dart';
 import '../../core/utils/kotoba_enums.dart';
 import '../../data/models/kotoba_entry.dart';
@@ -127,7 +128,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             icon: Icon(
               isFavorit ? Icons.star : Icons.star_border,
               color: isFavorit
-                  ? const Color(0xFFF9A825)
+                  ? context.kotobaColors.star
                   : colorScheme.onSurfaceVariant,
             ),
           ),
@@ -412,10 +413,12 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             _sudahTerbuka = true;
           case _TahapKartu.belakang:
             _tahap = _TahapKartu.depan;
+            _sudahTerbuka = false;
         }
       } else {
         if (_tahap == _TahapKartu.belakang) {
           _tahap = _TahapKartu.depan;
+          _sudahTerbuka = false;
         } else {
           _tahap = _TahapKartu.belakang;
           _sudahTerbuka = true;

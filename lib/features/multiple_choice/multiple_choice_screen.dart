@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/navigation/app_route.dart';
 import '../../core/sound/feedback_audio_helper.dart';
 import '../../core/sound/sound_service.dart';
+import '../../core/theme/kotoba_colors.dart';
 import '../../core/tts/tts_service.dart';
 import '../../core/utils/kotoba_enums.dart';
 import '../../data/models/kotoba_entry.dart';
@@ -169,7 +170,7 @@ class _MultipleChoiceScreenState extends State<MultipleChoiceScreen> {
             icon: Icon(
               isFavorit ? Icons.star : Icons.star_border,
               color: isFavorit
-                  ? const Color(0xFFF9A825)
+                  ? context.kotobaColors.star
                   : colorScheme.onSurfaceVariant,
             ),
           ),
@@ -528,7 +529,7 @@ class _MultipleChoiceScreenState extends State<MultipleChoiceScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Belum tepat — jawaban benar:',
+              'Belum tepat. Jawaban benar:',
               style: textTheme.titleSmall?.copyWith(
                 color: warnaTeks,
                 fontWeight: FontWeight.bold,
