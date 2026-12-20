@@ -409,7 +409,6 @@ class _MultipleChoiceScreenState extends State<MultipleChoiceScreen> {
     Color warnaBorder = colorScheme.outlineVariant;
     Color warnaTeks = colorScheme.onSurface;
     IconData? ikonStatus;
-    var opacity = 1.0;
 
     if (_sudahDinilai) {
       if (opsi.isBenar) {
@@ -424,88 +423,85 @@ class _MultipleChoiceScreenState extends State<MultipleChoiceScreen> {
         ikonStatus = Icons.cancel_outlined;
       } else {
         warnaTeks = colorScheme.onSurfaceVariant;
-        opacity = 0.45;
       }
     }
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
-      child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 180),
-        opacity: opacity,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
-          curve: Curves.easeOutCubic,
-          decoration: BoxDecoration(
-            color: warnaLatar,
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(
-              color: warnaBorder,
-              width: (_sudahDinilai && (opsi.isBenar || isTerpilih)) ? 1.5 : 1,
-            ),
+      child: AnimatedContainer(
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 180),
+        curve: Curves.easeOutCubic,
+        decoration: BoxDecoration(
+          color: warnaLatar,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: warnaBorder,
+            width: (_sudahDinilai && (opsi.isBenar || isTerpilih)) ? 1.5 : 1,
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(11),
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: _sudahDinilai ? null : () => _pilihOpsi(index),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 12,
-                  ),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 14,
-                        backgroundColor:
-                            _sudahDinilai && (opsi.isBenar || isTerpilih)
-                            ? warnaTeks.withValues(alpha: 0.14)
-                            : colorScheme.surfaceContainerHighest,
-                        foregroundColor:
-                            _sudahDinilai && (opsi.isBenar || isTerpilih)
-                            ? warnaTeks
-                            : colorScheme.onSurfaceVariant,
-                        child: Text(
-                          labelHuruf,
-                          style: textTheme.labelMedium?.copyWith(
-                            color: _sudahDinilai && (opsi.isBenar || isTerpilih)
-                                ? warnaTeks
-                                : colorScheme.onSurfaceVariant,
-                            fontWeight: FontWeight.w600,
-                          ),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(11),
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: _sudahDinilai ? null : () => _pilihOpsi(index),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 12,
+                ),
+                child: Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 14,
+                      backgroundColor:
+                          _sudahDinilai && (opsi.isBenar || isTerpilih)
+                          ? warnaTeks.withValues(alpha: 0.14)
+                          : colorScheme.surfaceContainerHighest,
+                      foregroundColor:
+                          _sudahDinilai && (opsi.isBenar || isTerpilih)
+                          ? warnaTeks
+                          : colorScheme.onSurfaceVariant,
+                      child: Text(
+                        labelHuruf,
+                        style: textTheme.labelMedium?.copyWith(
+                          color: _sudahDinilai && (opsi.isBenar || isTerpilih)
+                              ? warnaTeks
+                              : colorScheme.onSurfaceVariant,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: widget.aspekJawaban == AspekKotoba.kana
-                            ? FuriganaText(
-                                kana: kotoba.kana,
-                                kanji: kotoba.kanji,
-                                alignment: CrossAxisAlignment.start,
-                                mainStyle: textTheme.titleLarge?.copyWith(
-                                  color: warnaTeks,
-                                ),
-                                furiganaStyle: textTheme.labelSmall?.copyWith(
-                                  color: warnaTeks,
-                                ),
-                              )
-                            : Text(
-                                widget.aspekJawaban == AspekKotoba.romaji
-                                    ? kotoba.romaji
-                                    : kotoba.displayArti,
-                                style: textTheme.titleMedium?.copyWith(
-                                  color: warnaTeks,
-                                ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: widget.aspekJawaban == AspekKotoba.kana
+                          ? FuriganaText(
+                              kana: kotoba.kana,
+                              kanji: kotoba.kanji,
+                              alignment: CrossAxisAlignment.start,
+                              mainStyle: textTheme.titleLarge?.copyWith(
+                                color: warnaTeks,
                               ),
-                      ),
-                      if (ikonStatus != null) ...[
-                        const SizedBox(width: 8),
-                        Icon(ikonStatus, color: warnaTeks),
-                      ],
+                              furiganaStyle: textTheme.labelSmall?.copyWith(
+                                color: warnaTeks,
+                              ),
+                            )
+                          : Text(
+                              widget.aspekJawaban == AspekKotoba.romaji
+                                  ? kotoba.romaji
+                                  : kotoba.displayArti,
+                              style: textTheme.titleMedium?.copyWith(
+                                color: warnaTeks,
+                              ),
+                            ),
+                    ),
+                    if (ikonStatus != null) ...[
+                      const SizedBox(width: 8),
+                      Icon(ikonStatus, color: warnaTeks),
                     ],
-                  ),
+                  ],
                 ),
               ),
             ),

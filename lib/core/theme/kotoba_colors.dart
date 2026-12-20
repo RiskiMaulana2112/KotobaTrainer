@@ -37,12 +37,12 @@ class KotobaColors extends ThemeExtension<KotobaColors> {
     warning: Color(0xFFB56A0D),
     warningContainer: Color(0xFFFDEED4),
     onWarningContainer: Color(0xFF5D3404),
-    star: Color(0xFFE5A00D),
-    accent: Color(0xFFD46B38),
-    typingAccent: Color(0xFF3E5C9A),
-    headerStart: Color(0xFF27695E),
-    headerEnd: Color(0xFF1C4F47),
-    cardBorder: Color(0xFFE6DFD3),
+    star: Color(0xFFA34F27),
+    accent: Color(0xFFBF6538),
+    typingAccent: Color(0xFF58683C),
+    headerStart: Color(0xFF2E3A28),
+    headerEnd: Color(0xFF211C17),
+    cardBorder: Color(0xFFDCCDB6),
   );
 
   static const KotobaColors dark = KotobaColors(
@@ -96,13 +96,27 @@ class KotobaColors extends ThemeExtension<KotobaColors> {
     if (other is! KotobaColors) return this;
     return KotobaColors(
       success: Color.lerp(success, other.success, t)!,
-      successContainer: Color.lerp(successContainer, other.successContainer, t)!,
-      onSuccessContainer:
-          Color.lerp(onSuccessContainer, other.onSuccessContainer, t)!,
+      successContainer: Color.lerp(
+        successContainer,
+        other.successContainer,
+        t,
+      )!,
+      onSuccessContainer: Color.lerp(
+        onSuccessContainer,
+        other.onSuccessContainer,
+        t,
+      )!,
       warning: Color.lerp(warning, other.warning, t)!,
-      warningContainer: Color.lerp(warningContainer, other.warningContainer, t)!,
-      onWarningContainer:
-          Color.lerp(onWarningContainer, other.onWarningContainer, t)!,
+      warningContainer: Color.lerp(
+        warningContainer,
+        other.warningContainer,
+        t,
+      )!,
+      onWarningContainer: Color.lerp(
+        onWarningContainer,
+        other.onWarningContainer,
+        t,
+      )!,
       star: Color.lerp(star, other.star, t)!,
       accent: Color.lerp(accent, other.accent, t)!,
       typingAccent: Color.lerp(typingAccent, other.typingAccent, t)!,

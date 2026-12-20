@@ -25,6 +25,7 @@ class AppRoute {
       reverseTransitionDuration: const Duration(milliseconds: 190),
       pageBuilder: (context, animation, secondaryAnimation) => halaman,
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        if (MediaQuery.disableAnimationsOf(context)) return child;
         return SlideTransition(
           position: secondaryAnimation.drive(_tweenKeluar),
           child: SlideTransition(

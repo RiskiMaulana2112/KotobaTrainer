@@ -51,34 +51,55 @@ class _SessionResultScreenState extends State<SessionResultScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Hasil Sesi'),
-        backgroundColor: colorScheme.inversePrimary,
+        backgroundColor: colorScheme.secondary,
+        foregroundColor: colorScheme.surface,
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          color: colorScheme.surface,
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Card(
+          Container(
+            margin: const EdgeInsets.only(bottom: 4),
+            decoration: BoxDecoration(
+              color: colorScheme.secondary,
+              borderRadius: BorderRadius.circular(22),
+            ),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(hasil.judulSesi, style: textTheme.titleMedium),
+                  Text(
+                    hasil.judulSesi,
+                    style: textTheme.headlineMedium?.copyWith(
+                      color: colorScheme.surface,
+                    ),
+                  ),
                   const SizedBox(height: 4),
                   Text(
                     '${hasil.mode.label} • ${hasil.aspekSoal.label} → '
                     '${hasil.aspekJawaban.label}',
                     style: textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
+                      color: colorScheme.surface,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 12),
+                  Text(
+                    '${hasil.jumlahBenar} dari ${hasil.totalSoal} kotoba dijawab benar.',
+                    style: textTheme.bodyLarge?.copyWith(
+                      color: colorScheme.surface,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
                   Row(
                     children: [
                       _KotakStatistik(
                         label: 'Akurasi',
                         nilai: '${hasil.persentaseBenar}%',
-                        warnaLatar: colorScheme.primaryContainer,
-                        warnaTeks: colorScheme.onPrimaryContainer,
+                        warnaLatar: colorScheme.surface,
+                        warnaTeks: colorScheme.primary,
                       ),
                       const SizedBox(width: 8),
                       _KotakStatistik(
@@ -243,17 +264,23 @@ class _KotakStatistik extends StatelessWidget {
         ),
         child: Column(
           children: [
-            Text(
-              nilai,
-              style: textTheme.headlineSmall?.copyWith(
-                color: warnaTeks,
-                fontWeight: FontWeight.bold,
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                nilai,
+                style: textTheme.headlineSmall?.copyWith(
+                  color: warnaTeks,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
             const SizedBox(height: 2),
-            Text(
-              label,
-              style: textTheme.labelMedium?.copyWith(color: warnaTeks),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                style: textTheme.labelMedium?.copyWith(color: warnaTeks),
+              ),
             ),
           ],
         ),
