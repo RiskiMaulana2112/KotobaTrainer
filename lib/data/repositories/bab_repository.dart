@@ -14,6 +14,7 @@ class BabRepository extends ChangeNotifier {
   bool _sedangMemuat = false;
   bool _sudahDimuat = false;
   bool _sudahDispose = false;
+  Future<void>? _prosesMuat;
 
   BabRepository({
     this._assetBabLoader = const AssetBabLoader(),
@@ -34,11 +35,22 @@ class BabRepository extends ChangeNotifier {
     super.dispose();
   }
 
-  Future<void> muatSemuaBab() async {
-    if (_sedangMemuat) {
-      return;
+  Future<void> muatSemuaBab() {
+    final prosesBerjalan = _prosesMuat;
+    if (prosesBerjalan != null) {
+      return prosesBerjalan;
     }
 
+    final proses = _muatSemuaBabInternal();
+    _prosesMuat = proses;
+    return proses.whenComplete(() {
+      if (identical(_prosesMuat, proses)) {
+        _prosesMuat = null;
+      }
+    });
+  }
+
+  Future<void> _muatSemuaBabInternal() async {
     _sedangMemuat = true;
     _kabariPendengar();
 

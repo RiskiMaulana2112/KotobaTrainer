@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/navigation/app_route.dart';
 import '../../core/sound/feedback_audio_helper.dart';
 import '../../core/sound/sound_service.dart';
+import '../../core/theme/kotoba_colors.dart';
 import '../../core/tts/tts_service.dart';
 import '../../core/utils/answer_checker.dart';
 import '../../core/utils/kotoba_enums.dart';
@@ -141,7 +142,7 @@ class _TypingScreenState extends State<TypingScreen> {
             icon: Icon(
               isFavorit ? Icons.star : Icons.star_border,
               color: isFavorit
-                  ? const Color(0xFFF9A825)
+                  ? context.kotobaColors.star
                   : colorScheme.onSurfaceVariant,
             ),
           ),

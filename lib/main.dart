@@ -37,6 +37,7 @@ class KotobaTrainerApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
+        debugShowCheckedModeBanner: false,
         title: AppConstants.appName,
         theme: AppTheme.light(),
         home: const HomeScreen(),

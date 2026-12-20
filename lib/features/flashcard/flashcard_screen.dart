@@ -3,6 +3,8 @@ import 'package:provider/provider.dart';
 
 import '../../core/sound/feedback_audio_helper.dart';
 import '../../core/sound/sound_service.dart';
+import '../../core/theme/kotoba_colors.dart';
+import '../../core/theme/washi_art.dart';
 import '../../core/tts/tts_service.dart';
 import '../../core/utils/kotoba_enums.dart';
 import '../../data/models/kotoba_entry.dart';
@@ -127,7 +129,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             icon: Icon(
               isFavorit ? Icons.star : Icons.star_border,
               color: isFavorit
-                  ? const Color(0xFFF9A825)
+                  ? context.kotobaColors.star
                   : colorScheme.onSurfaceVariant,
             ),
           ),
@@ -167,23 +169,38 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
               const SizedBox(height: 20),
               Expanded(
                 child: Card(
-                  elevation: 2,
+                  elevation: 1,
+                  shadowColor: colorScheme.onSurface.withValues(alpha: .25),
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: _sedangTransisi ? null : _balikKartu,
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: Center(
-                        child: SingleChildScrollView(
-                          child: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 180),
-                            child: KeyedSubtree(
-                              key: ValueKey('${_indeks}_${_tahap.name}'),
-                              child: _buildIsiKartu(context, entry),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Center(
+                              child: SingleChildScrollView(
+                                child: AnimatedSwitcher(
+                                  duration:
+                                      MediaQuery.disableAnimationsOf(context)
+                                      ? Duration.zero
+                                      : const Duration(milliseconds: 180),
+                                  child: KeyedSubtree(
+                                    key: ValueKey('${_indeks}_${_tahap.name}'),
+                                    child: _buildIsiKartu(context, entry),
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                        if (MediaQuery.sizeOf(context).height >= 640)
+                          const Align(
+                            alignment: Alignment.bottomRight,
+                            child: SizedBox(width: 124, child: WashiArt.koi()),
+                          ),
+                      ],
                     ),
                   ),
                 ),
@@ -262,7 +279,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
               FuriganaText(
                 kana: kotoba.kana,
                 kanji: kotoba.kanji,
-                mainStyle: textTheme.displaySmall,
+                mainStyle: textTheme.displaySmall?.copyWith(fontSize: 50),
                 furiganaStyle: textTheme.titleSmall?.copyWith(
                   color: colorScheme.onSurfaceVariant,
                 ),
@@ -379,13 +396,14 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerHighest,
+        color: colorScheme.onSurface,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Text(
         label,
         style: textTheme.labelSmall?.copyWith(
-          color: colorScheme.onSurfaceVariant,
+          color: colorScheme.surface,
+          letterSpacing: 1,
         ),
       ),
     );
@@ -412,10 +430,12 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
             _sudahTerbuka = true;
           case _TahapKartu.belakang:
             _tahap = _TahapKartu.depan;
+            _sudahTerbuka = false;
         }
       } else {
         if (_tahap == _TahapKartu.belakang) {
           _tahap = _TahapKartu.depan;
+          _sudahTerbuka = false;
         } else {
           _tahap = _TahapKartu.belakang;
           _sudahTerbuka = true;

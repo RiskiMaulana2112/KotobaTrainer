@@ -284,6 +284,14 @@ void main() {
         ]),
         throwsA(isA<FormatBabException>()),
       );
+
+      expect(
+        () => _buatBabContoh(5, [
+          {'kana': 'みず', 'romaji': 'mizu', 'arti': ['air']},
+          {'kana': 'みず', 'romaji': 'mizu', 'arti': ['air']},
+        ]),
+        throwsA(isA<FormatBabException>()),
+      );
     });
   });
 }

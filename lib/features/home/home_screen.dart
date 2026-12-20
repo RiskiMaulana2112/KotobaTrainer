@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/theme/washi_art.dart';
 import '../../data/loaders/bab_json_validator.dart';
 import '../../data/models/bab.dart';
 import '../../data/repositories/bab_repository.dart';
@@ -31,8 +32,28 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text(AppConstants.appName),
-        backgroundColor: colorScheme.inversePrimary,
+        title: Row(
+          children: [
+            ExcludeSemantics(
+              child: CircleAvatar(
+                radius: 17,
+                backgroundColor: colorScheme.onSurface,
+                foregroundColor: colorScheme.surface,
+                child: const Text('言'),
+              ),
+            ),
+            const SizedBox(width: 10),
+            const Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  AppConstants.appName,
+                  style: TextStyle(letterSpacing: 1.2),
+                ),
+              ),
+            ),
+          ],
+        ),
         actions: [
           IconButton(
             onPressed: () {
@@ -46,17 +67,19 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       body: _buildBody(context, repo, progress),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _sedangMemproses ? null : _mulaiImportBab,
-        icon: _sedangMemproses
-            ? const SizedBox(
-                width: 18,
-                height: 18,
-                child: CircularProgressIndicator(strokeWidth: 2),
-              )
-            : const Icon(Icons.upload_file),
-        label: const Text('Import Bab'),
-      ),
+      floatingActionButton: repo.daftarBab.isEmpty
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: _sedangMemproses ? null : _mulaiImportBab,
+              icon: _sedangMemproses
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.upload_file),
+              label: const Text('Import Bab'),
+            ),
     );
   }
 
@@ -66,7 +89,9 @@ class _HomeScreenState extends State<HomeScreen> {
     ProgressRepository progress,
   ) {
     if (repo.sedangMemuat && !repo.sudahDimuat) {
-      return const Center(child: CircularProgressIndicator());
+      return const Center(
+        child: CircularProgressIndicator(semanticsLabel: 'Memuat bab'),
+      );
     }
 
     var jumlahFavorit = 0;
@@ -83,7 +108,40 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     }
 
-    final children = <Widget>[];
+    final theme = Theme.of(context);
+    final children = <Widget>[
+      Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '言葉',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.primary,
+                    letterSpacing: 3,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    'Belajar\nkotoba',
+                    style: theme.textTheme.displaySmall?.copyWith(
+                      height: 1.05,
+                      fontSize: 46,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const Expanded(child: WashiArt.mountain()),
+        ],
+      ),
+      const SizedBox(height: 24),
+    ];
 
     if (repo.daftarError.isNotEmpty) {
       children.add(_KartuError(daftarError: repo.daftarError));
@@ -107,10 +165,44 @@ class _HomeScreenState extends State<HomeScreen> {
         },
       ),
     );
-    children.add(const SizedBox(height: 16));
+    children.add(const SizedBox(height: 26));
+    children.add(
+      Row(
+        children: [
+          Expanded(
+            child: Text('Daftar bab', style: theme.textTheme.headlineSmall),
+          ),
+          if (repo.daftarBab.isNotEmpty)
+            Text(
+              '${repo.daftarBab.length} bab',
+              style: theme.textTheme.bodyMedium,
+            ),
+        ],
+      ),
+    );
+    children.add(const SizedBox(height: 12));
 
     if (repo.daftarBab.isEmpty) {
-      children.add(const _TampilanKosong());
+      children.add(
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(22),
+            child: Column(
+              children: [
+                const _TampilanKosong(),
+                const SizedBox(height: 18),
+                FilledButton.icon(
+                  onPressed: _sedangMemproses ? null : _mulaiImportBab,
+                  icon: const Icon(Icons.upload_file),
+                  label: Text(
+                    _sedangMemproses ? 'Membaca file...' : 'Import Bab',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
     } else {
       for (final bab in repo.daftarBab) {
         children.add(
@@ -222,7 +314,7 @@ class _HomeScreenState extends State<HomeScreen> {
               title: const Text('Hapus bab ini?'),
               content: SingleChildScrollView(
                 child: Text(
-                  'Bab ${bab.nomor} — "${bab.judul}" '
+                  'Bab ${bab.nomor} (${bab.judul}) '
                   '(${bab.jumlahKotoba} kotoba) beserta tanda favorit dan '
                   'catatan salahnya akan dihapus dari penyimpanan lokal.',
                 ),
@@ -356,88 +448,91 @@ class _PanelAksiCepat extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    return Row(
-      children: [
-        Expanded(
-          child: Card(
-            clipBehavior: Clip.antiAlias,
-            color: adaBab
-                ? colorScheme.primaryContainer
-                : colorScheme.surfaceContainerHighest,
-            child: InkWell(
-              onTap: adaBab ? onBukaGabungBab : null,
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.layers_outlined,
-                      color: adaBab
-                          ? colorScheme.onPrimaryContainer
-                          : colorScheme.onSurfaceVariant,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Gabung Bab',
-                      style: textTheme.titleSmall?.copyWith(
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              color: adaBab
+                  ? colorScheme.primary
+                  : colorScheme.surfaceContainerHighest,
+              child: InkWell(
+                onTap: adaBab ? onBukaGabungBab : null,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.layers_outlined,
                         color: adaBab
-                            ? colorScheme.onPrimaryContainer
+                            ? colorScheme.onPrimary
                             : colorScheme.onSurfaceVariant,
                       ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Latih lintas bab',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: adaBab
-                            ? colorScheme.onPrimaryContainer
-                            : colorScheme.onSurfaceVariant,
+                      const SizedBox(height: 8),
+                      Text(
+                        'Gabung Bab',
+                        style: textTheme.titleMedium?.copyWith(
+                          color: adaBab
+                              ? colorScheme.onPrimary
+                              : colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 2),
+                      Text(
+                        adaBab ? 'Latih lintas bab' : 'Import bab dulu',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: adaBab
+                              ? colorScheme.onPrimary
+                              : colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Card(
-            clipBehavior: Clip.antiAlias,
-            color: colorScheme.secondaryContainer,
-            child: InkWell(
-              onTap: onBukaReview,
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.bookmark_outline,
-                      color: colorScheme.onSecondaryContainer,
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Review',
-                      style: textTheme.titleSmall?.copyWith(
+          const SizedBox(width: 10),
+          Expanded(
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              color: colorScheme.surfaceContainerHighest,
+              child: InkWell(
+                onTap: onBukaReview,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.bookmark_outline,
                         color: colorScheme.onSecondaryContainer,
                       ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '$jumlahFavorit ★ • $jumlahSalah salah',
-                      style: textTheme.bodySmall?.copyWith(
-                        color: colorScheme.onSecondaryContainer,
+                      const SizedBox(height: 8),
+                      Text(
+                        'Review',
+                        style: textTheme.titleMedium?.copyWith(
+                          color: colorScheme.onSecondaryContainer,
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 2),
+                      Text(
+                        '$jumlahFavorit ★ • $jumlahSalah salah',
+                        style: textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSecondaryContainer,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -463,7 +558,7 @@ class _KartuBab extends StatelessWidget {
           foregroundColor: colorScheme.onPrimaryContainer,
           child: Text('${bab.nomor}'),
         ),
-        title: Text(bab.judul),
+        title: Text(bab.judul, style: Theme.of(context).textTheme.titleMedium),
         subtitle: Text('${bab.jumlahKotoba} kotoba • $labelSumber'),
         trailing: bab.isImport
             ? Row(
@@ -536,20 +631,17 @@ class _TampilanKosong extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 16),
+      padding: EdgeInsets.zero,
       child: Column(
         children: [
-          const Icon(Icons.menu_book_outlined, size: 56),
-          const SizedBox(height: 16),
           Text(
-            'Belum ada bab ditemukan',
+            'Belum ada bab',
             style: textTheme.titleMedium,
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
           Text(
-            'Letakkan file bab_01.json di folder assets/data/ atau tekan '
-            'tombol "Import Bab" untuk menambahkan file JSON dari perangkat.',
+            'Pilih file JSON dari perangkatmu untuk mulai belajar.',
             textAlign: TextAlign.center,
             style: textTheme.bodyMedium,
           ),
