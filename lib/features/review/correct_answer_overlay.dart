@@ -35,7 +35,9 @@ class CorrectAnswerOverlay extends StatelessWidget {
             ignoring: !visible,
             child: AnimatedOpacity(
               opacity: visible ? 1.0 : 0.0,
-              duration: const Duration(milliseconds: 160),
+              duration: MediaQuery.disableAnimationsOf(context)
+                  ? Duration.zero
+                  : const Duration(milliseconds: 160),
               curve: Curves.easeOutCubic,
               child: GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -50,7 +52,9 @@ class CorrectAnswerOverlay extends StatelessWidget {
                         onTap: () {},
                         child: AnimatedScale(
                           scale: visible ? 1.0 : 0.92,
-                          duration: const Duration(milliseconds: 180),
+                          duration: MediaQuery.disableAnimationsOf(context)
+                              ? Duration.zero
+                              : const Duration(milliseconds: 180),
                           curve: Curves.easeOutCubic,
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(maxWidth: 320),

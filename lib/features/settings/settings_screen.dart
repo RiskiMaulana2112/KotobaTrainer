@@ -42,7 +42,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Pengaturan'),
-        backgroundColor: colorScheme.inversePrimary,
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

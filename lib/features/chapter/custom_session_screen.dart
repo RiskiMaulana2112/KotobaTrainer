@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/navigation/app_route.dart';
 import '../../core/utils/kotoba_enums.dart';
 import '../../core/utils/kotoba_sorter.dart';
 import '../../data/models/kotoba_entry.dart';
@@ -72,9 +73,8 @@ class _CustomSessionScreenState extends State<CustomSessionScreen> {
 
   void _bukaBaca() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) =>
-            ReadScreen(judul: widget.judul, daftarItem: _daftarUrut),
+      AppRoute.ke<void>(
+        ReadScreen(judul: widget.judul, daftarItem: _daftarUrut),
       ),
     );
   }
@@ -88,8 +88,8 @@ class _CustomSessionScreenState extends State<CustomSessionScreen> {
     switch (mode) {
       case ModeLatihan.flashcard:
         Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => FlashcardScreen(
+          AppRoute.ke<void>(
+            FlashcardScreen(
               judulSesi: widget.judul,
               daftarItem: salinanUrut,
               aspekSoal: _aspekSoal,
@@ -99,8 +99,8 @@ class _CustomSessionScreenState extends State<CustomSessionScreen> {
         );
       case ModeLatihan.mengetik:
         Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => TypingScreen(
+          AppRoute.ke<void>(
+            TypingScreen(
               judulSesi: widget.judul,
               daftarItem: salinanUrut,
               aspekSoal: _aspekSoal,
@@ -110,8 +110,8 @@ class _CustomSessionScreenState extends State<CustomSessionScreen> {
         );
       case ModeLatihan.pilihanGanda:
         Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => MultipleChoiceScreen(
+          AppRoute.ke<void>(
+            MultipleChoiceScreen(
               judulSesi: widget.judul,
               daftarItem: salinanUrut,
               aspekSoal: _aspekSoal,
@@ -140,13 +140,12 @@ class _CustomSessionScreenState extends State<CustomSessionScreen> {
     final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.judul),
-        backgroundColor: colorScheme.inversePrimary,
-      ),
+      appBar: AppBar(title: Text(widget.judul)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Text(widget.judul, style: textTheme.displaySmall),
+          const SizedBox(height: 6),
           Text(
             widget.subtitle,
             style: textTheme.bodyMedium?.copyWith(
@@ -186,29 +185,37 @@ class _CustomSessionScreenState extends State<CustomSessionScreen> {
             ),
           ),
           const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              onPressed: _daftarUrut.isEmpty ? null : _bukaBaca,
-              icon: const Icon(Icons.menu_book_outlined),
-              label: const Text('Baca'),
-            ),
-          ),
-          const SizedBox(height: 24),
-          Text('Learn', style: textTheme.titleMedium),
-          const SizedBox(height: 8),
           Card(
+            color: colorScheme.secondary,
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Pilihan hafalan (Soal → Jawaban)',
-                    style: textTheme.titleSmall,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '${_aspekSoal.label} → ${_aspekJawaban.label}',
+                          style: textTheme.titleLarge?.copyWith(
+                            color: colorScheme.surface,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Tukar soal dan jawaban',
+                        color: colorScheme.surface,
+                        onPressed: () => _pilihSoal(_aspekJawaban),
+                        icon: const Icon(Icons.swap_horiz),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 10),
-                  Text('Soal', style: textTheme.labelMedium),
+                  Text(
+                    'Soal',
+                    style: textTheme.labelMedium?.copyWith(
+                      color: colorScheme.surface,
+                    ),
+                  ),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 8,
@@ -223,7 +230,12 @@ class _CustomSessionScreenState extends State<CustomSessionScreen> {
                     ],
                   ),
                   const SizedBox(height: 12),
-                  Text('Jawaban', style: textTheme.labelMedium),
+                  Text(
+                    'Jawaban',
+                    style: textTheme.labelMedium?.copyWith(
+                      color: colorScheme.surface,
+                    ),
+                  ),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 8,
@@ -237,43 +249,81 @@ class _CustomSessionScreenState extends State<CustomSessionScreen> {
                         ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  Text(
-                    'Aktif: ${_aspekSoal.label} →${_aspekJawaban.label}. '
-                    'Soal dan jawaban tidak boleh sama. Kanji ditampilkan '
-                    'sebagai info tambahan bila ada.',
-                    style: textTheme.bodySmall?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                  ),
                 ],
               ),
             ),
           ),
-          const SizedBox(height: 12),
-          _KartuMode(
-            icon: Icons.style_outlined,
-            judul: 'Flashcard',
-            deskripsi: 'Kartu bisa dibalik, lalu pilih "Hafal" atau "Belum".',
-            onTap: _daftarUrut.isEmpty
-                ? null
-                : () => _bukaModeLatihan(ModeLatihan.flashcard),
-          ),
-          _KartuMode(
-            icon: Icons.keyboard_outlined,
-            judul: 'Mengetik',
-            deskripsi: 'Ketik jawaban sesuai pilihan (${_aspekJawaban.label}).',
-            onTap: _daftarUrut.isEmpty
-                ? null
-                : () => _bukaModeLatihan(ModeLatihan.mengetik),
-          ),
-          _KartuMode(
-            icon: Icons.checklist_outlined,
-            judul: 'Pilihan Ganda',
-            deskripsi: 'Pilih 1 jawaban benar dari 4 opsi.',
-            onTap: _daftarUrut.isEmpty
-                ? null
-                : () => _bukaModeLatihan(ModeLatihan.pilihanGanda),
+          const SizedBox(height: 20),
+          Text('Pilih mode', style: textTheme.titleLarge),
+          const SizedBox(height: 10),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final columns = constraints.maxWidth >= 680
+                  ? 4
+                  : constraints.maxWidth >= 300 &&
+                        MediaQuery.textScalerOf(context).scale(16) < 22
+                  ? 2
+                  : 1;
+              final modes = [
+                _KartuModeLatihan(
+                  icon: Icons.menu_book_outlined,
+                  judul: 'Baca',
+                  deskripsi: 'Daftar kotoba dan furigana',
+                  background: colorScheme.surfaceContainerLowest,
+                  foreground: colorScheme.onSurface,
+                  onTap: _daftarUrut.isEmpty ? null : _bukaBaca,
+                ),
+                _KartuModeLatihan(
+                  background: colorScheme.primary,
+                  foreground: colorScheme.onPrimary,
+                  icon: Icons.style_outlined,
+                  judul: 'Flashcard',
+                  deskripsi: 'Balik kartu dan nilai sendiri',
+                  onTap: _daftarUrut.isEmpty
+                      ? null
+                      : () => _bukaModeLatihan(ModeLatihan.flashcard),
+                ),
+                _KartuModeLatihan(
+                  background: colorScheme.tertiary,
+                  foreground: colorScheme.onTertiary,
+                  icon: Icons.keyboard_outlined,
+                  judul: 'Mengetik',
+                  deskripsi: 'Ketik jawaban (${_aspekJawaban.label})',
+                  onTap: _daftarUrut.isEmpty
+                      ? null
+                      : () => _bukaModeLatihan(ModeLatihan.mengetik),
+                ),
+                _KartuModeLatihan(
+                  background: colorScheme.onSurface,
+                  foreground: colorScheme.surface,
+                  icon: Icons.checklist_outlined,
+                  judul: 'Pilihan Ganda',
+                  deskripsi: 'Pilih jawaban yang tepat',
+                  onTap: _daftarUrut.isEmpty
+                      ? null
+                      : () => _bukaModeLatihan(ModeLatihan.pilihanGanda),
+                ),
+              ];
+              return Column(
+                children: [
+                  for (var i = 0; i < modes.length; i += columns)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (var j = 0; j < columns; j++) ...[
+                              if (j > 0) const SizedBox(width: 10),
+                              Expanded(child: modes[i + j]),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                ],
+              );
+            },
           ),
         ],
       ),
@@ -281,13 +331,17 @@ class _CustomSessionScreenState extends State<CustomSessionScreen> {
   }
 }
 
-class _KartuMode extends StatelessWidget {
+class _KartuModeLatihan extends StatelessWidget {
+  final Color background;
+  final Color foreground;
   final IconData icon;
   final String judul;
   final String deskripsi;
   final VoidCallback? onTap;
 
-  const _KartuMode({
+  const _KartuModeLatihan({
+    required this.background,
+    required this.foreground,
     required this.icon,
     required this.judul,
     required this.deskripsi,
@@ -297,13 +351,31 @@ class _KartuMode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: const EdgeInsets.only(bottom: 10),
-      child: ListTile(
+      color: background,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
         onTap: onTap,
-        leading: Icon(icon),
-        title: Text(judul),
-        subtitle: Text(deskripsi),
-        trailing: const Icon(Icons.chevron_right),
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(icon, color: foreground),
+              const SizedBox(height: 18),
+              Text(
+                judul,
+                style: Theme.of(context).textTheme.titleMedium
+                    ?.copyWith(color: foreground),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                deskripsi,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: foreground),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

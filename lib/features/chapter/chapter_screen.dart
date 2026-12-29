@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/navigation/app_route.dart';
 import '../../core/utils/kotoba_enums.dart';
 import '../../core/utils/kotoba_sorter.dart';
 import '../../data/models/bab.dart';
@@ -66,9 +67,8 @@ class _ChapterScreenState extends State<ChapterScreen> {
 
   void _bukaBaca() {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) =>
-            ReadScreen(judul: widget.bab.judul, daftarItem: _daftarUrut),
+      AppRoute.ke<void>(
+        ReadScreen(judul: widget.bab.judul, daftarItem: _daftarUrut),
       ),
     );
   }
@@ -79,8 +79,8 @@ class _ChapterScreenState extends State<ChapterScreen> {
     switch (mode) {
       case ModeLatihan.flashcard:
         Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => FlashcardScreen(
+          AppRoute.ke<void>(
+            FlashcardScreen(
               judulSesi: widget.bab.judul,
               daftarItem: salinanUrut,
               aspekSoal: _aspekSoal,
@@ -90,8 +90,8 @@ class _ChapterScreenState extends State<ChapterScreen> {
         );
       case ModeLatihan.mengetik:
         Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => TypingScreen(
+          AppRoute.ke<void>(
+            TypingScreen(
               judulSesi: widget.bab.judul,
               daftarItem: salinanUrut,
               aspekSoal: _aspekSoal,
@@ -101,8 +101,8 @@ class _ChapterScreenState extends State<ChapterScreen> {
         );
       case ModeLatihan.pilihanGanda:
         Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => MultipleChoiceScreen(
+          AppRoute.ke<void>(
+            MultipleChoiceScreen(
               judulSesi: widget.bab.judul,
               daftarItem: salinanUrut,
               aspekSoal: _aspekSoal,

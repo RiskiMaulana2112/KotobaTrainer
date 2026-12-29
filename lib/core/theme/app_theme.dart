@@ -84,11 +84,14 @@ class AppTheme {
     KotobaColors kotobaColors,
   ) {
     final isDark = colorScheme.brightness == Brightness.dark;
-    final baseText = Typography.material2021(colorScheme: colorScheme).black
-        .apply(
-          bodyColor: colorScheme.onSurface,
-          displayColor: colorScheme.onSurface,
-        );
+    final baseText =
+        (isDark
+                ? Typography.material2021(colorScheme: colorScheme).white
+                : Typography.material2021(colorScheme: colorScheme).black)
+            .apply(
+              bodyColor: colorScheme.onSurface,
+              displayColor: colorScheme.onSurface,
+            );
 
     const serif = 'serif';
     final textTheme = baseText.copyWith(

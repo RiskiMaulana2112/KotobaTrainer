@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/constants/app_constants.dart';
+import '../../core/navigation/app_route.dart';
 import '../../core/theme/washi_art.dart';
 import '../../data/loaders/bab_json_validator.dart';
 import '../../data/models/bab.dart';
@@ -58,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             onPressed: () {
               Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+                AppRoute.ke<void>(const SettingsScreen()),
               );
             },
             tooltip: 'Pengaturan',
@@ -155,13 +156,11 @@ class _HomeScreenState extends State<HomeScreen> {
         jumlahSalah: jumlahSalah,
         onBukaGabungBab: () {
           Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => const MultiChapterScreen()),
+            AppRoute.ke<void>(const MultiChapterScreen()),
           );
         },
         onBukaReview: () {
-          Navigator.of(
-            context,
-          ).push(MaterialPageRoute<void>(builder: (_) => const ReviewScreen()));
+          Navigator.of(context).push(AppRoute.ke<void>(const ReviewScreen()));
         },
       ),
     );
@@ -210,9 +209,7 @@ class _HomeScreenState extends State<HomeScreen> {
             bab: bab,
             onTap: () {
               Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) => ChapterScreen(bab: bab),
-                ),
+                AppRoute.ke<void>(ChapterScreen(bab: bab)),
               );
             },
             onHapus: (bab.isImport && !_sedangMemproses)

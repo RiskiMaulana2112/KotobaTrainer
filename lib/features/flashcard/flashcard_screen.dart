@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/navigation/app_route.dart';
 import '../../core/sound/feedback_audio_helper.dart';
 import '../../core/sound/sound_service.dart';
 import '../../core/theme/kotoba_colors.dart';
@@ -87,7 +88,6 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
       return Scaffold(
         appBar: AppBar(
           title: const Text('Flashcard'),
-          backgroundColor: colorScheme.inversePrimary,
         ),
         body: Center(
           child: Padding(
@@ -116,7 +116,6 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Flashcard • ${_indeks + 1}/${_items.length}'),
-        backgroundColor: colorScheme.inversePrimary,
         actions: [
           IconButton(
             onPressed: _sedangTransisi ? null : _putarManual,
@@ -561,6 +560,7 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
         : '$judulDasar (Ulangi)';
     final aspekSoal = widget.aspekSoal;
     final aspekJawaban = widget.aspekJawaban;
+    final semuaAwal = List<KotobaEntry>.from(_items);
 
     final hasil = SessionResult(
       judulSesi: judulDasar,
@@ -573,15 +573,27 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
     );
 
     Navigator.of(context).pushReplacement(
-      MaterialPageRoute<void>(
-        builder: (_) => SessionResultScreen(
+      AppRoute.ke<void>(
+        SessionResultScreen(
           hasil: hasil,
           onUlangiSalah: (resultContext, salah) {
             Navigator.of(resultContext).pushReplacement(
-              MaterialPageRoute<void>(
-                builder: (_) => FlashcardScreen(
+              AppRoute.ke<void>(
+                FlashcardScreen(
                   judulSesi: judulUlangi,
                   daftarItem: salah,
+                  aspekSoal: aspekSoal,
+                  aspekJawaban: aspekJawaban,
+                ),
+              ),
+            );
+          },
+          onUlangiSemua: (resultContext) {
+            Navigator.of(resultContext).pushReplacement(
+              AppRoute.ke<void>(
+                FlashcardScreen(
+                  judulSesi: judulDasar,
+                  daftarItem: semuaAwal,
                   aspekSoal: aspekSoal,
                   aspekJawaban: aspekJawaban,
                 ),

@@ -98,7 +98,6 @@ class _TypingScreenState extends State<TypingScreen> {
       return Scaffold(
         appBar: AppBar(
           title: const Text('Mengetik'),
-          backgroundColor: colorScheme.inversePrimary,
         ),
         body: Center(
           child: Padding(
@@ -129,7 +128,6 @@ class _TypingScreenState extends State<TypingScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Mengetik • ${_indeks + 1}/${_items.length}'),
-        backgroundColor: colorScheme.inversePrimary,
         actions: [
           IconButton(
             onPressed: _sedangTransisi ? null : _putarManual,
@@ -192,7 +190,9 @@ class _TypingScreenState extends State<TypingScreen> {
                   ),
                   const SizedBox(height: 16),
                   AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 220),
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 220),
                     switchInCurve: Curves.easeOutCubic,
                     switchOutCurve: Curves.easeInCubic,
                     transitionBuilder: (child, animation) {
@@ -242,7 +242,9 @@ class _TypingScreenState extends State<TypingScreen> {
                   ),
                   const SizedBox(height: 14),
                   AnimatedSize(
-                    duration: const Duration(milliseconds: 200),
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 200),
                     curve: Curves.easeOutCubic,
                     alignment: Alignment.topCenter,
                     child: _buildAreaAksi(context, entry, isTerakhir),

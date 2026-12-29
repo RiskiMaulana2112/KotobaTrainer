@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/navigation/app_route.dart';
 import '../../data/models/bab.dart';
 import '../../data/models/kotoba_entry.dart';
 import '../../data/repositories/bab_repository.dart';
@@ -76,8 +77,8 @@ class _MultiChapterScreenState extends State<MultiChapterScreen> {
         'Bab $daftarNomor • ${entries.length} kotoba gabungan';
 
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => CustomSessionScreen(
+      AppRoute.ke<void>(
+        CustomSessionScreen(
           judul: judul,
           subtitle: subtitle,
           daftarItem: entries,
@@ -107,7 +108,6 @@ class _MultiChapterScreenState extends State<MultiChapterScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Gabung Bab'),
-        backgroundColor: colorScheme.inversePrimary,
       ),
       body: daftarBab.isEmpty
           ? const Center(

@@ -126,7 +126,6 @@ class _MultipleChoiceScreenState extends State<MultipleChoiceScreen> {
       return Scaffold(
         appBar: AppBar(
           title: const Text('Pilihan Ganda'),
-          backgroundColor: colorScheme.inversePrimary,
         ),
         body: Center(
           child: Padding(
@@ -157,7 +156,6 @@ class _MultipleChoiceScreenState extends State<MultipleChoiceScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Pilihan Ganda • ${_indeks + 1}/${_items.length}'),
-        backgroundColor: colorScheme.inversePrimary,
         actions: [
           IconButton(
             onPressed: _sedangTransisi ? null : _putarManual,
@@ -224,7 +222,9 @@ class _MultipleChoiceScreenState extends State<MultipleChoiceScreen> {
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                   child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 220),
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 220),
                     switchInCurve: Curves.easeOutCubic,
                     switchOutCurve: Curves.easeInCubic,
                     transitionBuilder: (child, animation) {
@@ -262,7 +262,9 @@ class _MultipleChoiceScreenState extends State<MultipleChoiceScreen> {
                           for (var i = 0; i < _opsiAktif.length; i++)
                             _buildKartuOpsi(context, i, _opsiAktif[i]),
                           AnimatedSize(
-                            duration: const Duration(milliseconds: 200),
+                            duration: MediaQuery.disableAnimationsOf(context)
+                                ? Duration.zero
+                                : const Duration(milliseconds: 200),
                             curve: Curves.easeOutCubic,
                             alignment: Alignment.topCenter,
                             child: (_sudahDinilai && !_jawabanBenar)

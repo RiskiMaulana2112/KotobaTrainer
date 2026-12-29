@@ -45,7 +45,6 @@ class _ReadScreenState extends State<ReadScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Baca • ${widget.judul}'),
-        backgroundColor: colorScheme.inversePrimary,
       ),
       body: widget.daftarItem.isEmpty
           ? const Center(

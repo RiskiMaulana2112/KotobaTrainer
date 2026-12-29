@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/navigation/app_route.dart';
 import '../../core/theme/kotoba_colors.dart';
 import '../../core/tts/tts_service.dart';
 import '../../data/models/kotoba_entry.dart';
@@ -48,7 +49,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
   Widget build(BuildContext context) {
     final babRepo = context.watch<BabRepository>();
     final progress = context.watch<ProgressRepository>();
-    final colorScheme = Theme.of(context).colorScheme;
 
     final semuaEntry = <KotobaEntry>[];
     final keysTermuat = <String>{};
@@ -105,7 +105,6 @@ class _ReviewScreenState extends State<ReviewScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Review'),
-          backgroundColor: colorScheme.inversePrimary,
           bottom: TabBar(
             tabs: [
               Tab(text: 'Favorit (${daftarFavorit.length})'),
@@ -309,8 +308,8 @@ class _ReviewScreenState extends State<ReviewScreen> {
     required List<KotobaEntry> kolamPengecoh,
   }) {
     Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => CustomSessionScreen(
+      AppRoute.ke<void>(
+        CustomSessionScreen(
           judul: judul,
           subtitle: subtitle,
           daftarItem: daftarItem,
