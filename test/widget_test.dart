@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:kotobatrainer/core/sound/sound_service.dart';
 import 'package:kotobatrainer/core/theme/app_theme.dart';
 import 'package:kotobatrainer/core/tts/tts_service.dart';
+import 'package:kotobatrainer/data/database/app_database.dart';
 import 'package:kotobatrainer/data/models/bab.dart';
 import 'package:kotobatrainer/data/models/kotoba.dart';
 import 'package:kotobatrainer/data/repositories/progress_repository.dart';
@@ -17,7 +18,10 @@ void main() {
   testWidgets('Menampilkan judul Kotoba Trainer saat dibuka', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const KotobaTrainerApp());
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(
+      KotobaTrainerApp(database: AppDatabase.memory()),
+    );
 
     expect(find.text('Kotoba Trainer'), findsOneWidget);
   });
