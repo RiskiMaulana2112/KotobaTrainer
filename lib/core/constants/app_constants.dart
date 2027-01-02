@@ -36,4 +36,7 @@ class AppConstants {
   /// Kunci penyimpanan SharedPreferences untuk progres belajar.
   static const String prefFavoritKeys = 'progress_favorit_keys';
   static const String prefJumlahSalah = 'progress_jumlah_salah';
+
+  /// Penanda migrasi progres lama ke database Drift (idempotensi).
+  static const String prefMigrationV1Done = 'migration_v1_done';
 }
